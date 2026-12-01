@@ -3,8 +3,8 @@
 Everything Hyprland-Refocus changes on top of upstream Hyprland. Keep this list up to date with
 every change that lands on `main`.
 
-Base: upstream `main` at `60a66a1` (24 Nov 2026, reports version `0.57.0`), merged on top of the
-original base `84b5122` (15 Nov 2026). Upstream `main` is ahead of the 0.57.x releases: all fixes of
+Base: upstream `main` at `e537b2f` (26 Nov 2026, reports version `0.57.0`), merged on top of
+`60a66a1` (24 Nov 2026) and the original base `84b5122` (15 Nov 2026). Upstream `main` is ahead of the 0.57.x releases: all fixes of
 0.57.1 and 0.57.2 were already in `84b5122` (checked, e.g. `seat: fix grab check (#16900)`). The
 upstream differences to a release are not listed here; see them with
 `git log --oneline v0.57.2..60a66a1` in a clone that has upstream's tags.

@@ -66,6 +66,7 @@ extern "C" {
 #include "XWaylandSelection.hpp"
 #include "XWaylandPointer.hpp"
 #include "TouchGrab.hpp"
+#include "ExecRules.hpp"
 #include "FractionalSubsurface.hpp"
 
 // Do NOT change this function.
@@ -1907,6 +1908,7 @@ APICALL EXPORT PLUGIN_DESCRIPTION_INFO PLUGIN_INIT(HANDLE handle) {
     XWaylandSelection::registerFunctions();
     XWaylandPointer::registerFunctions();
     TouchGrab::registerFunctions();
+    ExecRules::registerFunctions();
     FractionalSubsurface::registerFunctions();
 
     // init mouse

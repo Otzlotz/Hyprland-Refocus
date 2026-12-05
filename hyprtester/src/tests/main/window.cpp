@@ -1636,6 +1636,19 @@ TEST_CASE(execRulesMatchFallbackMonitor) {
     EXPECT_CONTAINS(getFromSocket("/activeworkspace"), std::format("on monitor {}:", TEST_OUTPUT));
 }
 
+// An expired match rule must not take a matching window, even before it is cleaned up.
+TEST_CASE(execRulesMatchFallbackExpired) {
+    Hyprutils::Utils::CScopeGuard cleanup([] { Tests::killAllWindows(); });
+
+    OK(getFromSocket("/dispatch hl.dsp.exec_cmd('true', { workspace = '3 silent', match = { class = 'kitty_exec_expired' } })"));
+    // fast-forwards the rule's one minute, the rule itself stays registered
+    OK(getFromSocket("/eval hl.plugin.test.expire_exec_rules()"));
+
+    SPAWN_KITTY("kitty_exec_expired");
+
+    EXPECT(Tests::countOccurrences(getFromSocket("/clients"), "workspace: 3 (3)"), 0);
+}
+
 TEST_CASE(pinnedRetainsPositionOnWorkspaceChange) {
     SPAWN_KITTY("a");
 

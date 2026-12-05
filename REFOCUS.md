@@ -1,7 +1,7 @@
 # Hyprland-Refocus
 
 Fork of [hyprwm/Hyprland](https://github.com/hyprwm/Hyprland), based on upstream `main`
-(commit `60a66a1`, 24 Nov 2026, version `0.57.0` plus all 0.57.1/0.57.2 fixes).
+(commit `e537b2f`, 26 Nov 2026, version `0.57.0` plus all 0.57.1/0.57.2 fixes).
 
 Full list of changes against upstream: [`CHANGES.md`](CHANGES.md).
 
@@ -75,7 +75,7 @@ The one-off rule then also takes the first new window that matches it:
 hyprctl dispatch 'hl.dsp.exec_cmd("firefox", { workspace = "3", match = { class = "firefox" } })'
 ```
 
-- Still one-shot and still expires after one minute.
+- Still one-shot and still expires after one minute (an expired rule never takes a window).
 - Without `match`, nothing changes (existing configs are unaffected).
 - Trade-off: a matching window you open yourself within that minute is taken instead. The same
   goes for a matching window that hides and shows itself again (it is mapped anew).

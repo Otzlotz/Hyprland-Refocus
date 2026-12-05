@@ -388,6 +388,10 @@ bool CWindowRule::matches(PHLWINDOW w, bool allowEnvLookup) {
     if (!canMatch())
         return false;
 
+    // expired exec rules are only removed lazily, they must not take a window in the meantime
+    if (isExecRule() && execExpired())
+        return false;
+
     if (matchesProps(w, allowEnvLookup))
         return true;
 

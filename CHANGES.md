@@ -52,6 +52,9 @@ hl.dsp.exec_cmd("firefox", { workspace = "3", monitor = "DP-1", match = { class 
 - The one-off rule also takes the first new window matching `match` (same keys as
   `hl.window_rule`). For apps that hand a new window to an instance that is already running.
 - Still one-shot, still expires after one minute. Without `match` nothing changes.
+- Fixed: an expired exec rule could still take a window. Upstream only removes expired exec rules
+  lazily and `CWindowRule::matches()` didn't check the expiry, so an unused `match` rule took the
+  next matching window, also long after its minute. Expired exec rules now never match.
 - Errors: unknown keys, wrong value types, an empty `match`, a `match` without any effect.
 
 ### `hl.refocus`
@@ -78,7 +81,9 @@ hl.dsp.exec_cmd("firefox", { workspace = "3", monitor = "DP-1", match = { class 
     `hyprtester/plugin/src/TouchGrab.cpp`);
   - `main:touchThenMouseRefocus` (mouse movement after a tap refocuses the window under the
     cursor);
-  - `main:execRulesMatchFallback`, `main:execRulesMatchFallbackMonitor`;
+  - `main:execRulesMatchFallback`, `main:execRulesMatchFallbackMonitor`,
+    `main:execRulesMatchFallbackExpired` (plugin fixture `hyprtester/plugin/src/ExecRules.cpp`
+    expires the pending rules instead of waiting a minute);
   - `main:refocusMarker`.
 - Fixed upstream flakiness:
   - the `child-window` test client flushes its Wayland requests after each command;
